@@ -1,0 +1,59 @@
+{
+  "run_name": "compress_M1024_sweqa_pro",
+  "require_chains": true,
+  "bed": "sweqa_pro",
+  "bed_cfg": {
+    "frozen": "proactive/benchmarks/sweqa_pro/v1",
+    "data": "data/sweqa_pro",
+    "chains": [
+      "cekit_sqp",
+      "docker-py_sqp",
+      "dwave-cloud-client_sqp",
+      "fitbenchmarking_sqp",
+      "frictionless-py_sqp",
+      "hy_sqp"
+    ],
+    "tool_calls": "unlimited"
+  },
+  "transport": {
+    "kind": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731",
+    "provider": "StreamLake",
+    "timeout_s": 3600
+  },
+  "price": {
+    "in": 0.065,
+    "cached": 0.013,
+    "out": 0.18
+  },
+  "grid": {
+    "n_ctx": 5,
+    "n_q": 6,
+    "seeds": 3,
+    "arms": [
+      "d131072"
+    ],
+    "t_budgets": [
+      64,
+      256,
+      1024,
+      4096,
+      16384
+    ]
+  },
+  "budgets": {
+    "max_out_tok": 60000000
+  },
+  "workers": {
+    "cells": 8,
+    "reflect": 1
+  },
+  "prompt_variant": "neutral",
+  "budget_mode": "generated",
+  "memory_transform": {
+    "kind": "file",
+    "dir": "runs/compress_summaries/M1024"
+  },
+  "outdir": "runs/compress_M1024_sweqa_pro",
+  "notes": "Solver reads the 128k study of runs/deepseek_sweqa_pro compressed to M=1024 tokens by analysis/compress_forced.py. Symlink runs/deepseek_sweqa_pro/chains into the outdir first (README, section 7)."
+}

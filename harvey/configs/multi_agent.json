@@ -1,0 +1,89 @@
+{
+  "transport": {
+    "kind": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731",
+    "provider": "StreamLake",
+    "timeout_s": 3600
+  },
+  "price": {
+    "in": 0.057,
+    "cached": 0.002,
+    "out": 0.172
+  },
+  "prompt_variant": "neutral",
+  "budget_mode": "generated",
+  "acknowledge_asymmetric": false,
+  "budgets": {
+    "max_out_tok": 60000000,
+    "artifact_cap": 32768
+  },
+  "run_name": "multi_agent",
+  "outdir": "runs/multi_agent",
+  "bed": "harvey",
+  "bed_cfg": {
+    "tasks_file": "proactive/benchmarks/harveybench/tasks30.txt",
+    "static": {
+      "parallel1": {
+        "index": "harvey/notes/parallel1/index.md",
+        "dms": "data/harvey/dms"
+      },
+      "parallel2": {
+        "index": "harvey/notes/parallel2/index.md",
+        "dms": "data/harvey/dms"
+      },
+      "parallel4": {
+        "index": "harvey/notes/parallel4/index.md",
+        "dms": "data/harvey/dms"
+      },
+      "parallel8": {
+        "index": "harvey/notes/parallel8/index.md",
+        "dms": "data/harvey/dms"
+      },
+      "serial2": {
+        "index": "harvey/notes/serial2/index.md",
+        "dms": "data/harvey/dms"
+      },
+      "serial4": {
+        "index": "harvey/notes/serial4/index.md",
+        "dms": "data/harvey/dms"
+      },
+      "serial8": {
+        "index": "harvey/notes/serial8/index.md",
+        "dms": "data/harvey/dms"
+      }
+    },
+    "judge_mode": "single",
+    "judge": {
+      "kind": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "provider": "Z.AI",
+      "effort": "medium"
+    }
+  },
+  "grid": {
+    "n_ctx": 1,
+    "n_q": 30,
+    "seeds": 3,
+    "arms": [
+      "parallel1",
+      "parallel2",
+      "parallel4",
+      "parallel8",
+      "serial2",
+      "serial4",
+      "serial8"
+    ],
+    "t_budgets": [
+      64,
+      256,
+      1024,
+      4096,
+      16384
+    ]
+  },
+  "workers": {
+    "cells": 8,
+    "reflect": 1
+  },
+  "notes": "Paper Harvey section, multi-agent notes in context: parallel<N> = notes of N parallel agents, serial<N> = notes of N serial rounds (each agent P=131,072). 30 tasks x 3 answer seeds"
+}

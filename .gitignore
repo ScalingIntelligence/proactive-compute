@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+/data/
+runs/
+rejudge/
+proactive/benchmarks/harveybench/upstream/
+harvey/notes/*
+!harvey/notes/summary_l3/
+online/mle/data/
+online/runs/
+.env
+build/
+*.egg-info/

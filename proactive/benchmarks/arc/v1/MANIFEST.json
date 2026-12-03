@@ -1,0 +1,33 @@
+{
+  "bed": "arc",
+  "version": "v1",
+  "created": "2026-08-14T18:27:47",
+  "source": "HF dataartist/arc-agi [evaluation]",
+  "split_provenance": "natural (demo pairs vs held-out test inputs)",
+  "counts": {
+    "contexts": 400,
+    "questions": 419
+  },
+  "sha256": {
+    "contexts.jsonl": "774c687808cca52b862f5cd491052e0d91b707c815e625c031622bb28babbf92",
+    "questions.jsonl": "c104a304829c47da4e0694c6002ff5fffb443c6d2f023681ce3ddbcb3cd7e72a"
+  },
+  "leakage_audit": {
+    "question_in_context": 0,
+    "question_in_context_ids": [],
+    "gold_in_context_warn": 9,
+    "gold_in_context_ids": [
+      "b1fc8b8e-0",
+      "b1fc8b8e-1",
+      "d5c634a2-0",
+      "9110e3c5-0",
+      "9110e3c5-1",
+      "3b4c2228-0",
+      "3b4c2228-1",
+      "8597cfd7-0",
+      "be03b35f-0"
+    ],
+    "checked": "2026-08-14"
+  },
+  "notes": "ALL test inputs frozen (official format); test_idx in meta; the bed asks the test_idx==0 input of each task"
+}

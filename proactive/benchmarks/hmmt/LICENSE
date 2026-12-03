@@ -1,0 +1,4 @@
+License: CC-BY-NC-SA-4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Derived from MathArena/hmmt_feb_2026, MathArena/hmmt_nov_2025 and MathArena/hmmt_feb_2025 (https://huggingface.co/MathArena), CC-BY-NC-SA-4.0. Our context/question split is a derived work and is shared under the same license. The MIT license of this repository does not apply to these files.
+
+See DATA_LICENSES.md at the repository root for the source, citation and our changes.

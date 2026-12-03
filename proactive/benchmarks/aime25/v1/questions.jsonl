@@ -1,0 +1,26 @@
+{"ctx_id": "aime25-1", "q_id": "aime25-1-q", "question": "Find the area of heptagon $AFNBCEM$ .", "gold": "588", "meta": {}}
+{"ctx_id": "aime25-2", "q_id": "aime25-2-q", "question": "Find the remainder when $N$ is divided by $1000.$.", "gold": "16", "meta": {}}
+{"ctx_id": "aime25-4", "q_id": "aime25-4-q", "question": "Find the difference between $N$ and $2025$ .", "gold": "279", "meta": {}}
+{"ctx_id": "aime25-5", "q_id": "aime25-5-q", "question": "Find $r^2+s^2$.", "gold": "504", "meta": {}}
+{"ctx_id": "aime25-6", "q_id": "aime25-6-q", "question": "Find $m+n$ .", "gold": "821", "meta": {}}
+{"ctx_id": "aime25-7", "q_id": "aime25-7-q", "question": "Find $m + n$.\nHere $i = \\sqrt{-1}$ .", "gold": "77", "meta": {}}
+{"ctx_id": "aime25-8", "q_id": "aime25-8-q", "question": "Find $a + b + c$ .", "gold": "62", "meta": {}}
+{"ctx_id": "aime25-9", "q_id": "aime25-9-q", "question": "Find $p \\cdot a + q \\cdot b + r \\cdot c + s \\cdot d$ .", "gold": "81", "meta": {}}
+{"ctx_id": "aime25-10", "q_id": "aime25-10-q", "question": "Find $a + b + c + d$ .", "gold": "259", "meta": {}}
+{"ctx_id": "aime25-11", "q_id": "aime25-11-q", "question": "Find $a+b.$.", "gold": "510", "meta": {}}
+{"ctx_id": "aime25-12", "q_id": "aime25-12-q", "question": "Find the expected number of regions into which these $27$ line segments divide the disk.", "gold": "204", "meta": {}}
+{"ctx_id": "aime25-13", "q_id": "aime25-13-q", "question": "Find $m+n+p.$.", "gold": "60", "meta": {}}
+{"ctx_id": "aime25-14", "q_id": "aime25-14-q", "question": "Find the remainder when $N$ is divided by $1000$ .", "gold": "735", "meta": {}}
+{"ctx_id": "aime25-15", "q_id": "aime25-15-q", "question": "Suppose that $G$ is a point not on the line and that $AC=26, BD=22, CE=31, DF=33, AF=73, CG=40,$ and $DG=30.$ Find the area of $\\triangle BGE.$.", "gold": "468", "meta": {}}
+{"ctx_id": "aime25-17", "q_id": "aime25-17-q", "question": "Find the number of such colorings.", "gold": "82", "meta": {}}
+{"ctx_id": "aime25-18", "q_id": "aime25-18-q", "question": "Find $m + n.$.", "gold": "106", "meta": {}}
+{"ctx_id": "aime25-19", "q_id": "aime25-19-q", "question": "Find $\\widehat{DE}+2\\cdot \\widehat{HJ} + 3\\cdot\\widehat{FG},$ where the arcs are measured in degrees.", "gold": "336", "meta": {}}
+{"ctx_id": "aime25-20", "q_id": "aime25-20-q", "question": "Find $m+n$ .", "gold": "293", "meta": {}}
+{"ctx_id": "aime25-21", "q_id": "aime25-21-q", "question": "Find $m+n$ .", "gold": "237", "meta": {}}
+{"ctx_id": "aime25-22", "q_id": "aime25-22-q", "question": "Find the number of values of $N$ between $1$ and $1000$ inclusive for which the greedy algorithm succeeds.", "gold": "610", "meta": {}}
+{"ctx_id": "aime25-23", "q_id": "aime25-23-q", "question": "Find $n+t$ .", "gold": "149", "meta": {}}
+{"ctx_id": "aime25-24", "q_id": "aime25-24-q", "question": "Find the remainder when $N$ is divided by $1000$ .", "gold": "907", "meta": {}}
+{"ctx_id": "aime25-25", "q_id": "aime25-25-q", "question": "Find the number of ways to draw $12$ segments of equal lengths so that each vertex in $S$ is an endpoint of exactly one of the $12$ segments.", "gold": "113", "meta": {}}
+{"ctx_id": "aime25-26", "q_id": "aime25-26-q", "question": "If $A_1A_2+A_1A_{11}$ can be expressed as $\\frac{m\\sqrt{n}-p}{q}$ for positive integers $m,n,p,q$ with $n$ squarefree and $\\gcd(m,p,q)=1$ , find $m+n+p+q$ .", "gold": "19", "meta": {}}
+{"ctx_id": "aime25-27", "q_id": "aime25-27-q", "question": "Find the remainder when $m+n$ is divided by $1000$ .", "gold": "248", "meta": {}}
+{"ctx_id": "aime25-29", "q_id": "aime25-29-q", "question": "Find the sum of these three values of $k$ .", "gold": "240", "meta": {}}

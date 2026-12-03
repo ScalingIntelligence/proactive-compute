@@ -1,0 +1,30 @@
+{
+  "bed": "aime26",
+  "version": "v1",
+  "created": "2026-08-15T08:12:09Z",
+  "source": "HF MathArena/aime_2026",
+  "split_provenance": "ours (mechanical last-statement rule + manual fixes, letta Appendix J method; figure problems excluded)",
+  "counts": {
+    "contexts": 22,
+    "questions": 22
+  },
+  "sha256": {
+    "contexts.jsonl": "6b1c2fe5c9533459d731a3f0cb09cbb35208d58d7f54ba08279e5be7204e9f0d",
+    "questions.jsonl": "df026d072c7a3c77b894e6fd35f1a7a98cdbc3356b81cd10f4f3f29f1019cbfd"
+  },
+  "leakage_audit": {
+    "question_in_context": 0,
+    "question_in_context_ids": [],
+    "gold_in_context_warn": 0,
+    "gold_in_context_ids": [],
+    "checked": "2026-08-15"
+  },
+  "notes": [
+    "Mechanical last-statement split of MathArena/aime_2026 (letta App. J, arXiv 2504.13171): statements = punctuation-separated sentences; context = all but the last statement, query = the last statement.",
+    "EXCLUDED figures (2): [('aime26-14', 'figure: ascii-art diagram (consecutive |...| rows)'), ('aime26-16', 'figure: [asy]/tikz/includegraphics')]",
+    "EXCLUDED single-statement (6): [('aime26-3', 'single-statement (context empty)'), ('aime26-6', 'single-statement (context empty)'), ('aime26-15', 'single-statement (context empty)'), ('aime26-20', 'single-statement (context empty)'), ('aime26-23', 'single-statement (context empty)'), ('aime26-25', 'single-statement (context empty)')]",
+    "REARRANGED -- ask not last, query set to ask statement (2): [('aime26-1', 'ask is not the last statement -> query set to the ask statement'), ('aime26-29', 'ask is not the last statement -> query set to the ask statement')]",
+    "Leakage: figures dropped; all golds are integers; no context contains its gold as a standalone number (restated-answer check passed).",
+    "ids are YEAR-SCOPED aime26-<i>; excluded rows leave gaps in <i>."
+  ]
+}

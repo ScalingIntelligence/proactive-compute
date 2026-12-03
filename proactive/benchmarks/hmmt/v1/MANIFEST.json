@@ -1,0 +1,82 @@
+{
+  "bed": "hmmt",
+  "version": "v1",
+  "created": "2026-08-15T08:12:49Z",
+  "source": [
+    "MathArena/hmmt_feb_2026",
+    "MathArena/hmmt_nov_2025",
+    "MathArena/hmmt_feb_2025"
+  ],
+  "split_provenance": "ours (mechanical last-statement rule + manual fixes, letta Appendix J method; figure problems excluded; 3 most recent MathArena years)",
+  "counts": {
+    "contexts": 75,
+    "questions": 75,
+    "per_year": {
+      "f26": 28,
+      "n25": 22,
+      "f25": 25
+    }
+  },
+  "sha256": {
+    "contexts.jsonl": "aa7f14380989d675d130e664f58586bd90a01466d1ac4edd5af8b065fd79132d",
+    "questions.jsonl": "909e57ccdc5ac5d287b6d936dd0c3dd187aa42a2ec7d9fbaedb6476dd629a4af"
+  },
+  "leakage_audit": {
+    "question_in_context": 0,
+    "question_in_context_ids": [],
+    "gold_in_context_warn": 0,
+    "gold_in_context_ids": [],
+    "checked": "2026-08-15"
+  },
+  "notes": {
+    "method": "mechanical last-statement rule + 3 manual fixes (letta Appendix J, arXiv 2504.13171); deterministic",
+    "excluded_per_year": {
+      "f26": {
+        "figure": 0,
+        "single_statement": 5
+      },
+      "n25": {
+        "figure": 0,
+        "single_statement": 8
+      },
+      "f25": {
+        "figure": 1,
+        "single_statement": 4
+      }
+    },
+    "excluded_reasons": "figure = contains [asy]/tikz/\\includegraphics (non-textual diagram); single = one punctuation-separated statement (empty context)",
+    "rearranged_for_review": {
+      "f26": [
+        6,
+        9,
+        15,
+        18,
+        31
+      ],
+      "n25": [
+        2,
+        24,
+        27
+      ],
+      "f25": [
+        5,
+        8,
+        9,
+        10,
+        12,
+        15,
+        26
+      ]
+    },
+    "rearranged_note": "last statement was a trailing note or format instruction, not the imperative; query moved to the imperative statement, remaining statements kept as context in source order",
+    "answer_format_variety": {
+      "fraction": 10,
+      "integer": 41,
+      "radical/const": 20,
+      "other-expr": 3,
+      "list": 1
+    },
+    "answer_format_note": "gold kept VERBATIM, unnormalized; grader must handle integers, fractions (\\frac, a/b), radicals/constants (\\sqrt, \\pi), comma-separated lists, and general exprs",
+    "leakage_residual_risk": "context alone never states the answer (setup only); a few rearranged problems have a tiny context (e.g. only a '(Note that p is prime.)' hint) because the setup and imperative share one un-period-separated sentence -- valid, no answer leak. ASCII-array problems (e.g. hmmt-n25-27 grid, hmmt-n25-13/-2 tables) are kept as TEXT (no asy/tikz); reviewer may reclassify n25-27's positional grid as a figure."
+  }
+}

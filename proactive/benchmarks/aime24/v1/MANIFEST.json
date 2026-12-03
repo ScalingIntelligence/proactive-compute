@@ -1,0 +1,23 @@
+{
+  "bed": "aime24",
+  "version": "v1",
+  "created": "2026-08-14T18:27:35",
+  "source": "HF letta-ai/stateful-aime-2024",
+  "split_provenance": "upstream-letta",
+  "counts": {
+    "contexts": 26,
+    "questions": 26
+  },
+  "sha256": {
+    "contexts.jsonl": "7b5c61ca58dfec292d46de0b2c0cab187419e35c9698aafb14674b6f9db84f66",
+    "questions.jsonl": "d1645f875c788bdc423a390f1f5025175ecd9b7a4515d73fdb7cd407526ddbe7"
+  },
+  "leakage_audit": {
+    "question_in_context": 0,
+    "question_in_context_ids": [],
+    "gold_in_context_warn": 0,
+    "gold_in_context_ids": [],
+    "checked": "2026-08-14"
+  },
+  "notes": "excluded: [('aime24-1', 'leakage-audit'), ('aime24-6', 'empty-field'), ('aime24-17', 'leakage-audit'), ('aime24-25', 'empty-field')]; ids are year-scoped (aime24-<i>)"
+}

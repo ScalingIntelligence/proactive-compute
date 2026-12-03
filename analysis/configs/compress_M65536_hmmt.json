@@ -1,0 +1,50 @@
+{
+  "run_name": "compress_M65536_hmmt",
+  "require_chains": true,
+  "bed": "hmmt",
+  "bed_cfg": {
+    "subset": "feb2026",
+    "frozen": "proactive/benchmarks/hmmt/v1"
+  },
+  "transport": {
+    "kind": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731",
+    "provider": "StreamLake",
+    "timeout_s": 3600
+  },
+  "price": {
+    "in": 0.065,
+    "cached": 0.013,
+    "out": 0.18
+  },
+  "grid": {
+    "n_ctx": 28,
+    "n_q": 1,
+    "seeds": 3,
+    "arms": [
+      "d131072"
+    ],
+    "t_budgets": [
+      64,
+      256,
+      1024,
+      4096,
+      16384
+    ]
+  },
+  "budgets": {
+    "max_out_tok": 60000000
+  },
+  "workers": {
+    "cells": 8,
+    "reflect": 1
+  },
+  "prompt_variant": "neutral",
+  "budget_mode": "generated",
+  "memory_transform": {
+    "kind": "file",
+    "dir": "runs/compress_summaries/M65536"
+  },
+  "outdir": "runs/compress_M65536_hmmt",
+  "notes": "Solver reads the 128k study of runs/deepseek_hmmt compressed to M=65536 tokens by analysis/compress_forced.py. Symlink runs/deepseek_hmmt/chains into the outdir first (README, section 7)."
+}

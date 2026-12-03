@@ -1,0 +1,4 @@
+License: MIT. Copyright the SWE-QA-Pro authors (Cai et al., 2026).
+SWE-QA-Pro-Bench, https://huggingface.co/datasets/TIGER-Lab/SWE-QA-Pro-Bench. Modified: 140-question subset over 14 pinned repositories. The MIT license text and this notice must be kept with copies.
+
+See DATA_LICENSES.md at the repository root for the source, citation and our changes.

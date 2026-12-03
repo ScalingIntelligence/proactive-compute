@@ -1,0 +1,4 @@
+License: Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+ARC-AGI-1 evaluation set, Copyright François Chollet, https://github.com/fchollet/ARC-AGI. Loaded from the mirror dataartist/arc-agi. Modified: tasks split into demonstration pairs (context) and held-out test inputs (question).
+
+See DATA_LICENSES.md at the repository root for the source, citation and our changes.

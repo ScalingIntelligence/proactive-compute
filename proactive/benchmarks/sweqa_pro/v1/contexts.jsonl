@@ -1,0 +1,14 @@
+{"ctx_id": "cekit_sqp", "env": {"kind": "repo", "path": "data/sweqa_pro/corpus/cekit_sqp", "dirsig": "3c2d82e94b82c1bfea34ad58ccfad056c837187e89284e172cecf51ab9664b80", "n_files": 177, "bytes": 780815}}
+{"ctx_id": "docker-py_sqp", "env": {"kind": "repo", "path": "data/sweqa_pro/corpus/docker-py_sqp", "dirsig": "ae91d0d9102cb748f4e828e793704d708420d5b0825f1f2d1bbae1c0dcc3abc1", "n_files": 200, "bytes": 1209784}}
+{"ctx_id": "dwave-cloud-client_sqp", "env": {"kind": "repo", "path": "data/sweqa_pro/corpus/dwave-cloud-client_sqp", "dirsig": "9570293149bb4b8307216907463e6a77d843d0027ce42e1452b4ee7920b7e590", "n_files": 67, "bytes": 546199}}
+{"ctx_id": "fitbenchmarking_sqp", "env": {"kind": "repo", "path": "data/sweqa_pro/corpus/fitbenchmarking_sqp", "dirsig": "1c182de96501e44fcc6cf6e02609bfbb2e48e9ccd35d91cff7ae6b888a6947d4", "n_files": 860, "bytes": 82895001}}
+{"ctx_id": "frictionless-py_sqp", "env": {"kind": "repo", "path": "data/sweqa_pro/corpus/frictionless-py_sqp", "dirsig": "6e48c73dc47029cfd77bc23d74270b24c490262c6898eea7aa2314f48b5dd111", "n_files": 997, "bytes": 38729452}}
+{"ctx_id": "hy_sqp", "env": {"kind": "repo", "path": "data/sweqa_pro/corpus/hy_sqp", "dirsig": "42a1cb98b8a869aed6d591780fede76a18788d946a4eb8d3b86342578c034346", "n_files": 168, "bytes": 970574}}
+{"ctx_id": "jsonargparse_sqp", "env": {"kind": "repo", "path": "data/sweqa_pro/corpus/jsonargparse_sqp", "dirsig": "565870835bc68a68edcc9421099f0574fa42b9db4342a5110802ac3a6324e99d", "n_files": 77, "bytes": 956690}}
+{"ctx_id": "mkdocs_sqp", "env": {"kind": "repo", "path": "data/sweqa_pro/corpus/mkdocs_sqp", "dirsig": "8d99c003f058258b4182b560356114b7a9be4090b47fcc3283bbbe6cdd1c3f96", "n_files": 311, "bytes": 14492667}}
+{"ctx_id": "pint_sqp", "env": {"kind": "repo", "path": "data/sweqa_pro/corpus/pint_sqp", "dirsig": "3744e044e2301b36ab87b588c3571d8999b60ddbcfc44e7bfd7eca0ae6d9fa25", "n_files": 123, "bytes": 1050011}}
+{"ctx_id": "pybryt_sqp", "env": {"kind": "repo", "path": "data/sweqa_pro/corpus/pybryt_sqp", "dirsig": "b8b2fdf72e2fba0d6d20902e95f3639ac341085219cd0012d11ce35027c3f075", "n_files": 134, "bytes": 642957}}
+{"ctx_id": "qibo_sqp", "env": {"kind": "repo", "path": "data/sweqa_pro/corpus/qibo_sqp", "dirsig": "65cfef68fbd8a48905cc081ceb4cc13df4927da0c106b6779b2bbb3d9b46fa66", "n_files": 590, "bytes": 6490078}}
+{"ctx_id": "responses_sqp", "env": {"kind": "repo", "path": "data/sweqa_pro/corpus/responses_sqp", "dirsig": "8eeb2f70d55bee0a04b0b2e70d03179087158f4818b9c877375b918f3c8eb9b5", "n_files": 25, "bytes": 169947}}
+{"ctx_id": "sanic_sqp", "env": {"kind": "repo", "path": "data/sweqa_pro/corpus/sanic_sqp", "dirsig": "fd7e5d5b4f9fe0be7688a2026b89e5f3292c4c84bde3a163def0dcaae7945d45", "n_files": 634, "bytes": 6655178}}
+{"ctx_id": "tox_sqp", "env": {"kind": "repo", "path": "data/sweqa_pro/corpus/tox_sqp", "dirsig": "a9e49798ff07425bbc4ab95a8cbbfa61fc06bcb3fbdaf49e2e294d71d921a287", "n_files": 129, "bytes": 789117}}

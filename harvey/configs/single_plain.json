@@ -1,0 +1,65 @@
+{
+  "transport": {
+    "kind": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731",
+    "provider": "StreamLake",
+    "timeout_s": 3600
+  },
+  "price": {
+    "in": 0.057,
+    "cached": 0.002,
+    "out": 0.172
+  },
+  "prompt_variant": "neutral",
+  "budget_mode": "generated",
+  "acknowledge_asymmetric": false,
+  "budgets": {
+    "max_out_tok": 60000000,
+    "artifact_cap": 32768
+  },
+  "run_name": "single_plain",
+  "outdir": "runs/single_plain",
+  "bed": "harvey",
+  "bed_cfg": {
+    "data": "data/harvey",
+    "tasks_file": "proactive/benchmarks/harveybench/tasks30.txt",
+    "artifact_reader": "The reader is a colleague at the firm who will later be given ONE question about the firm's matters. It has the same six tools over the firm's document store, mounted read-only at /workspace/documents, and can open any document itself. It has not seen your study and reads only these notes before it starts, so write what it could not cheaply find on its own: an index with one line per matter you covered (client, counterparties, deal or engagement type, year, status), then for each matter the key executed documents and their paths, material provisions, amounts, dates, people, and what is still unclear.",
+    "judge_mode": "single",
+    "judge": {
+      "kind": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "provider": "Z.AI",
+      "effort": "medium"
+    }
+  },
+  "grid": {
+    "n_ctx": 1,
+    "n_q": 30,
+    "seeds": 3,
+    "arms": [
+      "none",
+      "d64",
+      "d256",
+      "d1024",
+      "d4096",
+      "d16384",
+      "d32768",
+      "d65536",
+      "d131072",
+      "d262144",
+      "d393216"
+    ],
+    "t_budgets": [
+      64,
+      256,
+      1024,
+      4096,
+      16384
+    ]
+  },
+  "workers": {
+    "cells": 8,
+    "reflect": 3
+  },
+  "notes": "Paper Harvey section, plain single study: 30 tasks x 3 study seeds, P=64..393k, T<=16k"
+}

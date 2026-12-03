@@ -1,0 +1,4 @@
+License: Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+MIR-Bench by Kai Yan et al., https://huggingface.co/datasets/kaiyan289/MIR-Bench. Modified: 512-shot MIR-Core rows split into shot block (context) and target input (question); prompt header removed.
+
+See DATA_LICENSES.md at the repository root for the source, citation and our changes.

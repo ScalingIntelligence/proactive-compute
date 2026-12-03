@@ -1,0 +1,77 @@
+{
+  "run_name": "deepseek_sweqa_pro",
+  "bed": "sweqa_pro",
+  "bed_cfg": {
+    "frozen": "proactive/benchmarks/sweqa_pro/v1",
+    "data": "data/sweqa_pro",
+    "chains": [
+      "cekit_sqp",
+      "docker-py_sqp",
+      "dwave-cloud-client_sqp",
+      "fitbenchmarking_sqp",
+      "frictionless-py_sqp",
+      "hy_sqp",
+      "jsonargparse_sqp",
+      "mkdocs_sqp",
+      "pint_sqp",
+      "pybryt_sqp",
+      "qibo_sqp",
+      "responses_sqp",
+      "sanic_sqp",
+      "tox_sqp"
+    ]
+  },
+  "transport": {
+    "kind": "vllm",
+    "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+    "base": "http://localhost:8000",
+    "no_think": true,
+    "timeout_s": 7200,
+    "no_think_kwargs": {
+      "thinking": false
+    },
+    "think_kwargs": {
+      "thinking": true
+    }
+  },
+  "grid": {
+    "n_ctx": 14,
+    "n_q": 10,
+    "arms": [
+      "none",
+      "d64",
+      "d256",
+      "d1024",
+      "d4096",
+      "d16384",
+      "d32768",
+      "d65536",
+      "d131072"
+    ],
+    "t_budgets": [
+      64,
+      256,
+      1024,
+      4096,
+      16384,
+      32768,
+      65536
+    ],
+    "seed_list": [
+      0,
+      1,
+      2
+    ]
+  },
+  "budgets": {
+    "max_out_tok": 400000000
+  },
+  "workers": {
+    "cells": 10,
+    "reflect": 8
+  },
+  "prompt_variant": "neutral",
+  "acknowledge_asymmetric": false,
+  "budget_mode": "generated",
+  "outdir": "runs/deepseek_sweqa_pro"
+}

@@ -1,0 +1,22 @@
+{"ctx_id": "aime26-0", "q_id": "aime26-0-q", "question": "Find $m + n$.", "gold": "277", "meta": {}}
+{"ctx_id": "aime26-1", "q_id": "aime26-1-q", "question": "Find the number of positive integer palindromes written in base $10$ with no zero digits, and whose digits add up to $13$.", "gold": "62", "meta": {}}
+{"ctx_id": "aime26-2", "q_id": "aime26-2-q", "question": "Find $p+q.$", "gold": "79", "meta": {}}
+{"ctx_id": "aime26-4", "q_id": "aime26-4-q", "question": "Find $m + n$.", "gold": "65", "meta": {}}
+{"ctx_id": "aime26-5", "q_id": "aime26-5-q", "question": "What is the number of positive divisors of the product of all possible positive values of $x$?", "gold": "441", "meta": {}}
+{"ctx_id": "aime26-7", "q_id": "aime26-7-q", "question": "Find the remainder when $N$ is divided by $1000$.", "gold": "244", "meta": {}}
+{"ctx_id": "aime26-8", "q_id": "aime26-8-q", "question": "Find $m + n.$", "gold": "29", "meta": {}}
+{"ctx_id": "aime26-9", "q_id": "aime26-9-q", "question": "Find the integer closest to the area of hexagon $AA'CC'BB'.$", "gold": "156", "meta": {}}
+{"ctx_id": "aime26-10", "q_id": "aime26-10-q", "question": "Find the remainder when the maximum possible value of $M$ is divided by $1000.$", "gold": "896", "meta": {}}
+{"ctx_id": "aime26-11", "q_id": "aime26-11-q", "question": "Find $m+n.$", "gold": "161", "meta": {}}
+{"ctx_id": "aime26-12", "q_id": "aime26-12-q", "question": "Find the number of integers in the list $S_0,S_1,\\dots,S_{501}$ that are multiples of the prime number $503.$", "gold": "39", "meta": {}}
+{"ctx_id": "aime26-13", "q_id": "aime26-13-q", "question": "Find $m + n.$", "gold": "681", "meta": {}}
+{"ctx_id": "aime26-17", "q_id": "aime26-17-q", "question": "Find the number of possible values of $AB.$", "gold": "503", "meta": {}}
+{"ctx_id": "aime26-18", "q_id": "aime26-18-q", "question": "Find the number of positive integers $n$ less than $1000$ such that $f(n)=n$.", "gold": "279", "meta": {}}
+{"ctx_id": "aime26-19", "q_id": "aime26-19-q", "question": "Find the sum of the five least values of $n$ for which this is possible.", "gold": "190", "meta": {}}
+{"ctx_id": "aime26-21", "q_id": "aime26-21-q", "question": "Find $100m+n.$", "gold": "754", "meta": {}}
+{"ctx_id": "aime26-22", "q_id": "aime26-22-q", "question": "Find the minimum possible value of $AB.$", "gold": "245", "meta": {}}
+{"ctx_id": "aime26-24", "q_id": "aime26-24-q", "question": "Find the sum of all possible values of $BC.$", "gold": "850", "meta": {}}
+{"ctx_id": "aime26-26", "q_id": "aime26-26-q", "question": "Find $m + n.$", "gold": "223", "meta": {}}
+{"ctx_id": "aime26-27", "q_id": "aime26-27-q", "question": "Find the least number of elements the set $S$ can have.", "gold": "107", "meta": {}}
+{"ctx_id": "aime26-28", "q_id": "aime26-28-q", "question": "Find the number of sequences $a_1, a_2, a_3, \\ldots, a_n$ of positive integers such that\n\\[\na_1 + a_2 + a_3 + \\cdots + a_n = 12 \\quad \\text{and} \\quad a_1 \\circ a_2 \\circ a_3 \\circ \\cdots \\circ a_n = 0\n\\]\nwhere the operations are performed from left to right; that is, $a_1 \\circ a_2 \\circ a_3$ means $(a_1 \\circ a_2) \\circ a_3.$", "gold": "157", "meta": {}}
+{"ctx_id": "aime26-29", "q_id": "aime26-29-q", "question": "Find the number of ordered 7-tuples $(a_1, a_2, a_3, \\ldots, a_7)$ having the following properties:\n- $a_k \\in \\{1,2,3\\}$ for all $k.$", "gold": "393", "meta": {}}

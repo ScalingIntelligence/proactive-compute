@@ -1,0 +1,23 @@
+{
+  "bed": "studybench",
+  "version": "v1",
+  "created": "2026-08-14T18:27:39",
+  "source": "HF jacobli/studybench, pinned checkouts",
+  "split_provenance": "natural (repo vs questions)",
+  "counts": {
+    "contexts": 2,
+    "questions": 50
+  },
+  "sha256": {
+    "contexts.jsonl": "503917606557f70421c55f8ba1407e8c4051f8d372e684ed86f060d28cfd7674",
+    "questions.jsonl": "9ee044ca6596762696b743cde8e73321c37307c09e0440975ba41a0e11fd3aaf"
+  },
+  "leakage_audit": {
+    "question_in_context": 0,
+    "question_in_context_ids": [],
+    "gold_in_context_warn": 0,
+    "gold_in_context_ids": [],
+    "checked": "2026-08-14"
+  },
+  "notes": "evidence spans frozen in meta (official judge sees them)"
+}

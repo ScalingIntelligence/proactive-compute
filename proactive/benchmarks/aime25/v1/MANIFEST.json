@@ -1,0 +1,23 @@
+{
+  "bed": "aime25",
+  "version": "v1",
+  "created": "2026-08-14T18:27:37",
+  "source": "HF letta-ai/stateful-aime-2025",
+  "split_provenance": "upstream-letta",
+  "counts": {
+    "contexts": 26,
+    "questions": 26
+  },
+  "sha256": {
+    "contexts.jsonl": "cbb5d9d28152a032bba674c69e5ff2d82c593c9bc3d3ebdb8f53a89f9ac8d06c",
+    "questions.jsonl": "06f3d2a5f68cf1923ed6c7eadfbf03404bee195e83fd3512f1278f42f9946152"
+  },
+  "leakage_audit": {
+    "question_in_context": 0,
+    "question_in_context_ids": [],
+    "gold_in_context_warn": 0,
+    "gold_in_context_ids": [],
+    "checked": "2026-08-14"
+  },
+  "notes": "excluded: [('aime25-0', 'empty-field'), ('aime25-3', 'empty-field'), ('aime25-16', 'empty-field'), ('aime25-28', 'empty-field')]; ids are year-scoped (aime25-<i>)"
+}

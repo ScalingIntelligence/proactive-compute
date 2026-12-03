@@ -1,0 +1,23 @@
+{
+  "bed": "sweqa_pro",
+  "version": "v1",
+  "created": "2026-08-14T18:28:07",
+  "source": "HF TIGER-Lab/SWE-QA-Pro-Bench",
+  "split_provenance": "natural (pinned repo vs expert questions)",
+  "counts": {
+    "contexts": 14,
+    "questions": 140
+  },
+  "sha256": {
+    "contexts.jsonl": "ac94d72e214d2e722149a3976b69149d928608b67c6dd6df604375d21e917ceb",
+    "questions.jsonl": "fdb0251c3cb352b1c374bb1793ce955483e0745217c5749dcb8bd1727aa00a41"
+  },
+  "leakage_audit": {
+    "question_in_context": 0,
+    "question_in_context_ids": [],
+    "gold_in_context_warn": 0,
+    "gold_in_context_ids": [],
+    "checked": "2026-08-14"
+  },
+  "notes": "qa_type kept for relatedness stratification; repositories not included: ['PSyclone_sqp', 'Pillow_sqp', 'checkov_sqp', 'geopandas_sqp', 'numba_sqp', 'pennylane_sqp', 'seaborn_sqp', 'sphinx_sqp', 'sqlfluff_sqp', 'web3.py_sqp', 'xarray_sqp', 'yt-dlp_sqp']"
+}

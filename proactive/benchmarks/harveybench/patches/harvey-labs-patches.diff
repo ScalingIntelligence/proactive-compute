@@ -1,0 +1,308 @@
+diff --git a/evaluation/judge.py b/evaluation/judge.py
+index ffad89de4..4f97e0c26 100644
+--- a/evaluation/judge.py
++++ b/evaluation/judge.py
+@@ -20,10 +20,12 @@ PROMPTS_DIR = Path(__file__).parent / "prompts"
+ _VERDICT_SCHEMA = {
+     "type": "object",
+     "properties": {
+-        "verdict": {"type": "string", "enum": ["pass", "fail"]},
++        # reasoning precedes verdict so structured output writes the analysis
++        # before committing to a verdict token.
+         "reasoning": {"type": "string"},
++        "verdict": {"type": "string", "enum": ["pass", "fail"]},
+     },
+-    "required": ["verdict", "reasoning"],
++    "required": ["reasoning", "verdict"],
+     "additionalProperties": False,
+ }
+ 
+diff --git a/evaluation/prompts/rubric_criterion.txt b/evaluation/prompts/rubric_criterion.txt
+index 9e6a77b95..3bf756b40 100644
+--- a/evaluation/prompts/rubric_criterion.txt
++++ b/evaluation/prompts/rubric_criterion.txt
+@@ -20,7 +20,7 @@ Respond with JSON only:
+ 
+ ```json
+ {{
+-  "verdict": "pass" | "fail",
+-  "reasoning": "Brief explanation"
++  "reasoning": "Brief explanation",
++  "verdict": "pass" | "fail"
+ }}
+ ```
+diff --git a/harness/adapters/baseten.py b/harness/adapters/baseten.py
+index 6ef700669..d872143a4 100644
+--- a/harness/adapters/baseten.py
++++ b/harness/adapters/baseten.py
+@@ -26,7 +26,7 @@ class BasetenAdapter(ModelAdapter):
+         self,
+         model: str,
+         temperature: float = 0.0,
+-        max_tokens: int = 128000,
++        max_tokens: int = int(os.environ.get("BASETEN_MAX_TOKENS", "16000")),
+         reasoning_effort: str | None = None,
+         base_url: str | None = None,
+         api_key: str | None = None,
+@@ -62,6 +62,12 @@ class BasetenAdapter(ModelAdapter):
+         # define enable_thinking ignore it).
+         if self.reasoning_effort and self.reasoning_effort.lower() != "none":
+             kwargs["extra_body"] = {"chat_template_kwargs": {"enable_thinking": True}}
++        elif os.environ.get("HARVEY_NO_THINK"):
++            # Qwen3.x chat templates default enable_thinking to TRUE when the
++            # flag is undefined. Sending nothing therefore turns thinking ON,
++            # which does not match the closed-model runs (reasoning_effort=None).
++            # Force it off explicitly.
++            kwargs["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
+ 
+         # Retry transient errors (rate limits, timeouts, 5xx) with jittered
+         # exponential backoff. Re-raise on the final attempt rather than
+diff --git a/harness/adapters/openai.py b/harness/adapters/openai.py
+index f4353103f..48512b731 100644
+--- a/harness/adapters/openai.py
++++ b/harness/adapters/openai.py
+@@ -6,7 +6,32 @@ Works alongside temperature and tool calling with no constraints.
+ """
+ 
+ import json
++import os
++import time
+ import openai
++
++_TRIM_STUB = "[earlier tool output trimmed to fit context; re-read the file if needed]"
++
++
++def _ledger(model, usage):
++    """Append one line of raw usage per API call. HARVEY_LEDGER=<path>."""
++    path = os.environ.get("HARVEY_LEDGER")
++    if not path or usage is None:
++        return
++    d = getattr(usage, "input_tokens_details", None)
++    rec = {
++        "t": time.time(),
++        "run": os.environ.get("HARVEY_RUN_ID", ""),
++        "model": model,
++        "in": getattr(usage, "input_tokens", 0),
++        "cached": getattr(d, "cached_tokens", 0) if d else 0,
++        "out": getattr(usage, "output_tokens", 0),
++    }
++    try:
++        with open(path, "a") as f:
++            f.write(json.dumps(rec) + "\n")
++    except OSError:
++        pass
+ from harness.adapters.base import ModelAdapter, ModelResponse, ToolCall
+ 
+ 
+@@ -40,6 +65,8 @@ class OpenAIAdapter(ModelAdapter):
+                         "content": msg["content"],
+                     })
+ 
++        self._trim_context()
++
+         responses_tools = [self._translate_tool(t) for t in tools]
+ 
+         kwargs = dict(
+@@ -47,7 +74,7 @@ class OpenAIAdapter(ModelAdapter):
+             instructions=self._system_instructions or "",
+             input=self._context,
+             tools=responses_tools,
+-            max_output_tokens=self.max_tokens,
++            max_output_tokens=int(os.environ.get("HARVEY_MAX_OUT", self.max_tokens)),
+         )
+ 
+         if self.reasoning_effort:
+@@ -56,7 +83,16 @@ class OpenAIAdapter(ModelAdapter):
+         else:
+             kwargs["temperature"] = self.temperature
+ 
+-        response = self.client.responses.create(**kwargs)
++        # 429s are org-level and transient; without this a whole run dies on one.
++        for _attempt, _wait in enumerate((15, 30, 60, 120, 240)):
++            try:
++                response = self.client.responses.create(**kwargs)
++                break
++            except openai.RateLimitError:
++                time.sleep(_wait)
++        else:
++            response = self.client.responses.create(**kwargs)
++        _ledger(self.model, response.usage)
+ 
+         # Extract tool calls and text from output items
+         tool_calls = []
+@@ -95,6 +131,23 @@ class OpenAIAdapter(ModelAdapter):
+             output_tokens=response.usage.output_tokens if response.usage else 0,
+         )
+ 
++    def _trim_context(self) -> None:
++        """The loop trims `messages`, but this adapter keeps its own context.
++
++        Stub the OLDEST tool outputs (never the task/artifact message at 0, never
++        a function_call) until the estimated size is under HARVEY_CTX_BUDGET.
++        """
++        budget = int(os.environ.get("HARVEY_CTX_BUDGET", "0"))
++        if not budget:
++            return
++        size = lambda: sum(len(str(i)) for i in self._context) / 3.5
++        for it in self._context[1:]:
++            if size() <= budget:
++                return
++            if isinstance(it, dict) and it.get("type") == "function_call_output" \
++                    and it.get("output") != _TRIM_STUB:
++                it["output"] = _TRIM_STUB
++
+     def make_tool_result_messages(self, results: list[tuple[str, str]]) -> list[dict]:
+         items = []
+         for tool_call_id, result in results:
+diff --git a/harness/agent_loop.py b/harness/agent_loop.py
+index bc186a6b1..6ff1ed752 100644
+--- a/harness/agent_loop.py
++++ b/harness/agent_loop.py
+@@ -16,6 +16,26 @@ from pathlib import Path
+ from harness.adapters.base import ModelAdapter, ModelResponse
+ from harness.tools import ToolExecutor, get_all_tool_definitions
+ 
++# Context guard for small-context models (e.g. deepseek 163k on OpenRouter):
++# the stock loop never trims history, so agentic search over a large corpus
++# overflows. Stub out the oldest tool-result CONTENTS (keep the messages, so
++# OpenAI tool_call<->tool pairing stays intact) until under budget. Off by
++# default; enable with HARVEY_CTX_BUDGET=<tokens>.
++_TRIM_STUB = "[earlier tool output trimmed to fit context; re-read the file if needed]"
++
++
++def _estimate_tokens(messages: list[dict]) -> int:
++    return int(sum(len(str(m.get("content") or "")) for m in messages) / 3.5)
++
++
++def _trim_history(messages: list[dict], budget: int) -> None:
++    # never touch system (0) or the first user/task message (1)
++    for m in messages[2:]:
++        if _estimate_tokens(messages) <= budget:
++            return
++        if m.get("role") == "tool" and m.get("content") != _TRIM_STUB:
++            m["content"] = _TRIM_STUB
++
+ 
+ def run_agent(
+     adapter: ModelAdapter,
+@@ -57,17 +77,24 @@ def run_agent(
+         Path(transcript_path).parent.mkdir(parents=True, exist_ok=True)
+         transcript_file = open(transcript_path, "w")
+ 
++    import os as _os
++    ctx_budget = int(_os.environ.get("HARVEY_CTX_BUDGET", "0"))
++
+     context_overflow = False
+     try:
+         for turn in range(max_turns):
+             turn_count = turn + 1
+ 
++            if ctx_budget:
++                _trim_history(messages, ctx_budget)
++
+             # Call the model
+             try:
+                 response = adapter.chat(messages, tools)
+             except Exception as e:
+                 err_msg = str(e)
+-                if "prompt is too long" in err_msg or "context_length_exceeded" in err_msg:
++                if ("prompt is too long" in err_msg or "context_length_exceeded" in err_msg
++                        or "maximum context length" in err_msg):
+                     context_overflow = True
+                     print(f"Context window exceeded on turn {turn_count}: {err_msg}")
+                     break
+diff --git a/harness/run.py b/harness/run.py
+index f306576e5..c07a7350a 100644
+--- a/harness/run.py
++++ b/harness/run.py
+@@ -59,6 +59,12 @@ def load_task(task_name: str) -> dict:
+     docs_dir = task_dir / "documents"
+     if config.get("docs_dir"):
+         docs_dir = (task_dir / config["docs_dir"]).resolve()
++    # Point the corpus mount at an alternate root (e.g. a tree that also
++    # carries pre-compiled firm notes the agent can grep).
++    import os as _o
++    if _o.environ.get("HARVEY_DOCS_DIR"):
++        from pathlib import Path as _P
++        docs_dir = _P(_o.environ["HARVEY_DOCS_DIR"]).resolve()
+     if not docs_dir.exists():
+         raise FileNotFoundError(f"Documents directory not found: {docs_dir}")
+ 
+@@ -338,6 +344,32 @@ def main(args):
+         system_prompt += skills_text
+         setup_skill_scripts(skill_names, workspace_dir)
+     user_prompt = task["instructions"]
++    # Prepend a pre-compiled firm-memory notes file (HARVEY_NOTES=path), the
++    # study artifact injected into the solve context.
++    _notes_path = os.environ.get("HARVEY_NOTES")
++    if _notes_path and os.path.exists(_notes_path):
++        _notes = open(_notes_path).read()
++        # A notes file bigger than the context window is truncated so that
++        # it can be injected at all.
++        _cap = int(os.environ.get("HARVEY_NOTES_CAP", "0"))
++        if _cap and len(_notes) > _cap:
++            _notes = _notes[:_cap] + "\n\n[NOTE: firm memory truncated here - it exceeds the context window]\n"
++            print(f"[d-arm] notes TRUNCATED to {_cap} chars (artifact exceeds context)")
++        user_prompt = (
++            "## Firm memory — pre-compiled notes on matters relevant to this kind of query\n"
++            "Use these notes to locate the right matters and documents fast. They may be "
++            "incomplete; verify specific document names with the tools before relying on them.\n\n"
++            + _notes + "\n\n---\n\n## Assignment\n\n" + user_prompt)
++        print(f"[d-arm] injected firm-memory notes ({len(_notes)} chars) from {_notes_path}")
++
++    # Test-budget protocol (applied to EVERY arm identically): the agent must
++    # reserve turns to write its deliverable, otherwise it spends the whole
++    # budget searching and produces nothing to grade.
++    _mt = args.max_turns
++    user_prompt += (f"\n\n---\nTURN BUDGET: you have at most {_mt} tool-calling turns. "
++                    f"Reserve the LAST 2 turns to write your deliverable. If you are running "
++                    f"low on turns, stop searching and write the best answer you have so far - "
++                    f"an incomplete written answer scores far better than no answer.\n")
+ 
+     # Run the agent
+     print(f"Starting agent loop (max {args.max_turns} turns)...")
+@@ -358,6 +390,25 @@ def main(args):
+             max_turns=args.max_turns,
+             transcript_path=str(results_dir / "transcript.jsonl"),
+         )
++
++        # ANSWER FORCING (identical for every arm): on a corpus this large the
++        # agent can burn its whole turn budget searching and never write the
++        # deliverable, which grades as zero for reasons unrelated to what it
++        # found. If nothing was written, give it one final turn to answer.
++        if not any(output_dir.iterdir()):
++            print("[force] no deliverable after max turns -- forcing a final write")
++            msgs = list(result["messages"]) + [adapter.make_user_message(
++                "You are out of search turns. Using ONLY what you have already found, "
++                "write your complete answer to the deliverable file NOW with the `write` "
++                "tool. State your findings, the matters/documents you relied on, and your "
++                "reasoning. Do not call any other tool.")]
++            try:
++                fr = adapter.chat(msgs, tools)
++                for tc in (fr.tool_calls or []):
++                    tool_executor.execute(tc.name, tc.arguments)
++                result["forced_write"] = True
++            except Exception as _e:
++                print(f"[force] failed: {type(_e).__name__}: {_e}")
+     finally:
+         sandbox.stop()
+ 
+diff --git a/sandbox/sandbox.py b/sandbox/sandbox.py
+index 8e14c109a..e4ed042ae 100644
+--- a/sandbox/sandbox.py
++++ b/sandbox/sandbox.py
+@@ -179,6 +179,14 @@ class Sandbox:
+         self.documents_dir.mkdir(parents=True, exist_ok=True)
+         self.output_dir.mkdir(parents=True, exist_ok=True)
+         self.workspace_dir.mkdir(parents=True, exist_ok=True)
++        # /workspace/documents and /workspace/output mount INSIDE the
++        # /workspace mount. runc creates a missing mountpoint as container
++        # root, which NFS root-squash maps to nobody -- so on an NFS-backed
++        # workspace the container dies with
++        #   "make mountpoint /workspace/output: ... permission denied".
++        # Create them here, as the owning user, so runc never has to.
++        (self.workspace_dir / "documents").mkdir(exist_ok=True)
++        (self.workspace_dir / "output").mkdir(exist_ok=True)
+ 
+         self._ensure_daemon()
+         self._ensure_image()

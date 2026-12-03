@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proactive-compute"
+version = "1.0.0"
+description = "Code for Scaling Proactive Compute: When Agents Anticipate the Task"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [
+  { name = "Shayan Talaei" },
+  { name = "Gino Chiaranaipanich" },
+  { name = "Amirreza Zeinali" },
+  { name = "Amir Youssefi" },
+  { name = "Azalia Mirhoseini" },
+  { name = "Amin Saberi" },
+]
+dependencies = [
+  "requests==2.33.1",
+  "tiktoken==0.12.0",
+  "numpy==2.4.4",
+  "pandas==3.0.2",
+  "datasets==4.8.4",
+  "huggingface_hub==1.12.0",
+  "math-verify==0.9.0",
+  "pyarrow==24.0.0",
+]
+
+[project.optional-dependencies]
+# online agents (§5): MLE-Bench task preparation on the host
+online = [
+  "mlebench @ git+https://github.com/openai/mle-bench@507f92e",
+  "py7zr",
+  "kaggle",
+]
+
+[project.urls]
+Homepage = "https://proactive-compute.stanford.edu"
+Repository = "https://github.com/ScalingIntelligence/proactive-compute"
+
+[tool.setuptools.packages.find]
+include = ["proactive*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.jsonl", "*.txt", "*.tsv", "*.diff", "*.md"]
+
+[tool.ruff]
+line-length = 120

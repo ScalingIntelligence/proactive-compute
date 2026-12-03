@@ -1,0 +1,8 @@
+requests==2.33.1
+tiktoken==0.12.0
+numpy==2.4.4
+pandas==3.0.2
+datasets==4.8.4
+huggingface_hub==1.12.0  # provides the hf CLI
+math-verify==0.9.0
+pyarrow==24.0.0

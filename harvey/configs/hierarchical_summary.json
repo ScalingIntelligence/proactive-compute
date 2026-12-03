@@ -1,0 +1,59 @@
+{
+  "transport": {
+    "kind": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731",
+    "provider": "StreamLake",
+    "timeout_s": 3600
+  },
+  "price": {
+    "in": 0.057,
+    "cached": 0.002,
+    "out": 0.172
+  },
+  "prompt_variant": "neutral",
+  "budget_mode": "generated",
+  "acknowledge_asymmetric": false,
+  "budgets": {
+    "max_out_tok": 60000000,
+    "artifact_cap": 32768
+  },
+  "run_name": "hierarchical_summary",
+  "outdir": "runs/hierarchical_summary",
+  "bed": "harvey",
+  "bed_cfg": {
+    "tasks_file": "proactive/benchmarks/harveybench/tasks120.txt",
+    "static": {
+      "summary_l3": {
+        "index": "harvey/notes/summary_l3/index.md",
+        "dms": "data/harvey/dms"
+      }
+    },
+    "judge_mode": "single",
+    "judge": {
+      "kind": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "provider": "Z.AI",
+      "effort": "medium"
+    }
+  },
+  "grid": {
+    "n_ctx": 1,
+    "n_q": 120,
+    "seeds": 1,
+    "arms": [
+      "summary_l3"
+    ],
+    "t_budgets": [
+      64,
+      256,
+      1024,
+      4096,
+      16384
+    ]
+  },
+  "workers": {
+    "cells": 8,
+    "reflect": 1
+  },
+  "notes": "Paper Harvey section, hierarchical summary L3 in context (one reasoning-free call per matter; index line + page per matter), 120 tasks x 1 answer seed"
+}

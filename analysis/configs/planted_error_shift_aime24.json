@@ -1,0 +1,50 @@
+{
+  "run_name": "planted_error_shift_aime24",
+  "require_chains": true,
+  "bed": "aime",
+  "bed_cfg": {
+    "frozen": "proactive/benchmarks/aime24/v1"
+  },
+  "transport": {
+    "kind": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731",
+    "provider": "StreamLake",
+    "timeout_s": 3600
+  },
+  "price": {
+    "in": 0.065,
+    "cached": 0.013,
+    "out": 0.18
+  },
+  "grid": {
+    "n_ctx": 26,
+    "n_q": 1,
+    "seeds": 3,
+    "arms": [
+      "d16384"
+    ],
+    "t_budgets": [
+      64,
+      256,
+      1024,
+      4096,
+      16384,
+      32768
+    ]
+  },
+  "budgets": {
+    "max_out_tok": 100000000
+  },
+  "workers": {
+    "cells": 8,
+    "reflect": 1
+  },
+  "prompt_variant": "neutral",
+  "budget_mode": "generated",
+  "memory_transform": {
+    "kind": "corrupt_derived",
+    "delta": 7
+  },
+  "outdir": "runs/planted_error_shift_aime24",
+  "notes": "Planted error (shift) in the 16k study of runs/deepseek_aime24. Symlink runs/deepseek_aime24/chains into the outdir first (README, section 7)."
+}

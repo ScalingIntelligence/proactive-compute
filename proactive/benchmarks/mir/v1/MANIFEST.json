@@ -1,0 +1,44 @@
+{
+  "bed": "mir",
+  "version": "v1",
+  "created": "2026-08-14T18:27:45",
+  "source": "HF kaiyan289/MIR-Bench MIR-Core.parquet @512 shots",
+  "split_provenance": "natural (shot block vs held-out targets; prompt header dropped: context = the examples after 'Here are some examples:', question = the final 'Input:' block)",
+  "counts": {
+    "contexts": 150,
+    "questions": 1500
+  },
+  "sha256": {
+    "contexts.jsonl": "e3e5a55890d8d610555e21355b4cfe2e2c58c8559b398bf8f19addd5406b25b5",
+    "questions.jsonl": "ae2d016135c57889d0ede43779d80a2cb601a69381ade49e3ebc27cafed6c1a6"
+  },
+  "leakage_audit": {
+    "question_in_context": 0,
+    "question_in_context_ids": [],
+    "gold_in_context_warn": 54,
+    "gold_in_context_ids": [
+      "0.0_952_512-7",
+      "0.0_1700_512-0",
+      "0.0_1700_512-1",
+      "0.0_1700_512-2",
+      "0.0_1700_512-3",
+      "0.0_1700_512-4",
+      "0.0_1700_512-5",
+      "0.0_1700_512-6",
+      "0.0_1700_512-7",
+      "0.0_1700_512-8",
+      "0.0_1700_512-9",
+      "7.0_1123_512-1",
+      "7.0_1123_512-2",
+      "7.0_1123_512-3",
+      "7.0_1123_512-5",
+      "7.0_1123_512-6",
+      "7.0_1123_512-7",
+      "7.0_1123_512-8",
+      "7.0_1123_512-9",
+      "10.0_2045_512-0"
+    ],
+    "checked": "2026-08-14"
+  },
+  "notes": "full MIR-Core population at 512 shots"
+}

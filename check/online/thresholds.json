@@ -1,0 +1,50 @@
+{
+ "denoising-dirty-documents": {
+  "median": 0.07325,
+  "minimize": 1,
+  "metric": "root_mean_squared_error",
+  "comp": "denoising-dirty-documents"
+ },
+ "dogs-vs-cats-redux-kernels-edition": {
+  "median": 0.12216,
+  "minimize": 1,
+  "metric": "log-loss",
+  "comp": "dogs-vs-cats-redux-kernels-edition"
+ },
+ "leaf-classification": {
+  "median": 0.108345,
+  "minimize": 1,
+  "metric": "multi-class-log-loss",
+  "comp": "leaf-classification"
+ },
+ "tabular-playground-series-may-2022": {
+  "median": 0.972675,
+  "minimize": 0,
+  "metric": "auc-roc",
+  "comp": "tabular-playground-series-may-2022"
+ },
+ "plant": {
+  "median": 0.94852,
+  "minimize": 0,
+  "metric": "mean-column-wise-roc-auc",
+  "comp": "plant-pathology-2020-fgvc7"
+ },
+ "patent": {
+  "median": 0.851,
+  "minimize": 0,
+  "metric": "pearson-correlation-coefficient",
+  "comp": "us-patent-phrase-to-phrase-matching"
+ },
+ "essay": {
+  "median": 0.828265,
+  "minimize": 0,
+  "metric": "quadratic-weighted-kappa",
+  "comp": "learning-agency-lab-automated-essay-scoring-2"
+ },
+ "tweet": {
+  "median": 0.71378,
+  "minimize": 0,
+  "metric": "jaccard-similarity",
+  "comp": "tweet-sentiment-extraction"
+ }
+}

@@ -1,0 +1,4 @@
+License: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+StudyBench, https://huggingface.co/datasets/jacobli/studybench. Questions, gold answers and rubrics are CC-BY-4.0; embedded code excerpts from DSPy and OpenClaw stay under their MIT licenses. Modified: frozen into a repository (context) / question split.
+
+See DATA_LICENSES.md at the repository root for the source, citation and our changes.

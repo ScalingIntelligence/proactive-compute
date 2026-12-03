@@ -1,0 +1,2 @@
+{"ctx_id": "dspy", "env": {"kind": "repo", "path": "data/studybench/corpus/dspy", "dirsig": "fabd97ec26cde6e682a16020df6bd8bca6c28595cbcbeaeabc2b42df31a9b4cf", "n_files": 470, "bytes": 22020312, "pin": "9cdb0aac"}}
+{"ctx_id": "openclaw", "env": {"kind": "repo", "path": "data/studybench/corpus/openclaw", "dirsig": "7fbd45e6993a41f6cd38aa5ea1bdb515b9d4a38f3369f1fc08aa93bd983ec566", "n_files": 14360, "bytes": 123703957, "pin": "da228660"}}

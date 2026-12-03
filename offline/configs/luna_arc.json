@@ -1,0 +1,68 @@
+{
+  "run_name": "luna_arc",
+  "bed": "arc",
+  "bed_cfg": {
+    "subset": "arc30",
+    "frozen": "proactive/benchmarks/arc/v1"
+  },
+  "transport": {
+    "kind": "openai_responses",
+    "model": "openai/gpt-5.6-luna",
+    "base": "https://openrouter.ai/api",
+    "key_env": "OPENROUTER_API_KEY",
+    "timeout_s": 3600,
+    "zero_effort": "none",
+    "prompt_cache": "off",
+    "provider": {
+      "order": [
+        "openai/flex",
+        "openai"
+      ],
+      "allow_fallbacks": false
+    }
+  },
+  "price": {
+    "in": 0.1,
+    "cached": 0.01,
+    "cache_write": 0.125,
+    "out": 0.6
+  },
+  "grid": {
+    "n_ctx": 30,
+    "n_q": 1,
+    "arms": [
+      "none",
+      "d64",
+      "d256",
+      "d1024",
+      "d4096",
+      "d16384",
+      "d32768",
+      "d65536",
+      "d131072"
+    ],
+    "t_budgets": [
+      64,
+      256,
+      1024,
+      4096,
+      16384
+    ],
+    "seed_list": [
+      0,
+      1,
+      2
+    ]
+  },
+  "budgets": {
+    "max_out_tok": 100000000
+  },
+  "workers": {
+    "cells": 12,
+    "reflect": 8
+  },
+  "prompt_variant": "neutral",
+  "acknowledge_asymmetric": false,
+  "budget_mode": "generated",
+  "outdir": "runs/luna_arc"
+}

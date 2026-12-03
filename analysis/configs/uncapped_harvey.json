@@ -1,0 +1,57 @@
+{
+  "run_name": "uncapped_harvey",
+  "require_chains": true,
+  "outdir": "runs/uncapped_harvey",
+  "bed": "harvey",
+  "bed_cfg": {
+    "tasks_file": "proactive/benchmarks/harveybench/eval50.txt",
+    "data": "data/harvey",
+    "judge_mode": "single",
+    "judge": {
+      "kind": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "provider": "Z.AI",
+      "effort": "medium"
+    }
+  },
+  "transport": {
+    "kind": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731",
+    "provider": "StreamLake",
+    "timeout_s": 3600
+  },
+  "price": {
+    "in": 0.065,
+    "cached": 0.013,
+    "out": 0.18
+  },
+  "grid": {
+    "n_ctx": 1,
+    "n_q": 30,
+    "seeds": 3,
+    "arms": [
+      "none",
+      "d64",
+      "d256",
+      "d1024",
+      "d4096",
+      "d16384",
+      "d32768",
+      "d65536"
+    ],
+    "t_budgets": [
+      65536
+    ]
+  },
+  "budgets": {
+    "max_out_tok": 40000000
+  },
+  "workers": {
+    "cells": 12,
+    "reflect": 1
+  },
+  "prompt_variant": "neutral",
+  "budget_mode": "generated",
+  "natural_stop": true,
+  "notes": "Uncapped solver (natural_stop, T=64k is only a safety cap) on the studies of runs/deepseek_harvey_group1. Symlink runs/deepseek_harvey_group1/chains into the outdir first (README, section 7)."
+}
