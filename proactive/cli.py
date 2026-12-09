@@ -68,7 +68,9 @@ def main():
     a = ap.parse_args()
     run = RunConfig(a.config)
     if a.smoke:
-        run.n_ctx, run.n_q, run.seeds = (1, 2, 1)
+        run.n_ctx, run.n_q = (1, 2)
+        run.seed_list = run.seed_list[:1]  # the study and cell loops iterate seed_list, not seeds
+        run.seeds = 1
         run.r_arms = run.r_arms[-1:]
         run.direct_arms = run.direct_arms[-1:]
         run.t_budgets = run.t_budgets[:1]
@@ -226,9 +228,11 @@ def main():
         arts = {(c, s, "none"): "" for s, c in jobs}
         for a, txt in bed.static_arms().items():
             arts.update({(c, s, a): txt for s, c in jobs if a in run.arms})
-    lost = sorted({c for s, c in jobs if not any((k[0], k[1]) == (c, s) for k in arts)})
+    have = {(k[0], k[1]) for k in arts}
+    lost = sorted({c for s, c in jobs if (c, s) not in have})
+    n_ok = sum((c, s) in have for s, c in jobs)  # count (context, seed) studies, not contexts
     print(
-        f"[{bed.name}] reflect done in {time.time() - t0:.0f}s; chains ok {len(jobs) - len(lost)}/{len(jobs)}; ledger={json.dumps(led.status())}",
+        f"[{bed.name}] reflect done in {time.time() - t0:.0f}s; chains ok {n_ok}/{len(jobs)}; ledger={json.dumps(led.status())}",
         flush=True,
     )
     if os.environ.get("STUDY_ONLY"):
